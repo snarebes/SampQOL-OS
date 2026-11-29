@@ -47,7 +47,7 @@ KNOWN ISSUES
 - MIDI Config: when you change the MIDI Port, only the track that you
   see changes to the new port. The other tracks still send to the old
   port until you select them. After a port change, select each track
-  once.
+  once. The next version changes the port of all tracks.
 
 Version 0.4.1 (23 November 2026)
 --------------------------------
