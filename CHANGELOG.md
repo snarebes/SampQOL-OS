@@ -41,9 +41,17 @@ FIXED
 
 KNOWN ISSUES
 
+- SAMPLE RECORD: after ERASE + pad on the SAMPLE RECORD screen, that pad
+  does not record again until you restart the MPC. Other pads still
+  record. To prevent this, erase the pad on the SAMPLE screen. The next
+  version fixes this.
 - The FADER MIDI CC Number and MIDI CC Channel go back to CC 7 and
   channel 1 when you restart the MPC. This also occurs when you set them
   in mpcqol.conf. Set them again after each start.
+- Resample Pad: SHIFT shows Pad FX (B2) and Knob FX (B3) only when that
+  effect is on. With no effect on, SHIFT shows nothing. Turn the effect
+  on first (a Pad FX in Fixed or Latch, or the Knob FX). The next version
+  always shows both.
 - MIDI Config: when you change the MIDI Port, only the track that you
   see changes to the new port. The other tracks still send to the old
   port until you select them. After a port change, select each track
