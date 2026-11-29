@@ -44,6 +44,10 @@ KNOWN ISSUES
 - The FADER MIDI CC Number and MIDI CC Channel go back to CC 7 and
   channel 1 when you restart the MPC. This also occurs when you set them
   in mpcqol.conf. Set them again after each start.
+- MIDI Config: when you change the MIDI Port, only the track that you
+  see changes to the new port. The other tracks still send to the old
+  port until you select them. After a port change, select each track
+  once.
 
 Version 0.4.1 (23 November 2026)
 --------------------------------
