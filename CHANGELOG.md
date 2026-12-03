@@ -1,9 +1,9 @@
 SampQOL OS Release Notes
 ========================
 
-SampQOL OS is a mod for the MPC Sample firmware 1.3.0 (1.3.0.12). It
-starts from the SD card and does not change the stock firmware. Without
-the SD card, the MPC starts as stock 1.3.0.
+SampQOL OS is a mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8.
+It starts from the SD card and does not change the stock firmware.
+Without the SD card, the MPC starts as stock.
 
 The notes of version 0.1.4.7 show all that SampQOL OS does differently
 from stock 1.3.0. Each later version shows what changed.
@@ -11,10 +11,241 @@ See the MANUAL for how to use each function.
 
 A SampQOL project opens on a stock MPC Sample, but the mod functions (more
 tracks, submixes, inserts, EQ, mutes) do not work there.
-Tested only with MPC Sample 1.3.0. MPC One, Live and X are not tested yet.
+Tested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12.
+MPC One, Live and X are not tested yet.
 
 SampQOL OS (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.
 Akai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.
+
+Version 0.5.0 (3 December 2026)
+-------------------------------
+
+All changes since version 0.4.2.
+
+HIGHLIGHTS
+
+- One SD card runs SampQOL OS on the MPC Sample firmware 1.3.0.12 and
+  1.4.0.8. The mod finds the firmware by itself.
+- Firmware 1.4 (1.4.0.8): at each start, the MPC asks if it
+  can start SampQOL OS. Push Yes for SampQOL OS, or No for stock. You do
+  not have to take the card out to start stock. On firmware 1.3.0,
+  SampQOL OS starts by itself, as before.
+- Firmware 1.4: VST2 effect plugins (for example the free HS Effects of
+  Henry Skillz) work as Knob FX and as insert effects.
+- MIDI Learn: an external MIDI controller controls the buttons, pads,
+  knobs and the FADER of the MPC.
+- Pad View Spread: CHOP shows the notes of a pad on rows by slice or Tune.
+- COPY of a pad can also copy its notes and automation, in all sequences.
+
+NEW
+
+- Pad View: CHOP shows the notes of the selected pad on rows by slice or
+  Tune value (Spread). The Pad View edits (Steps taps, selection, Copy,
+  Paste, Duplicate, Cut, K1-K3, Humanize, MUTE, ERASE) work on each
+  value row.
+- MIDI Learn: a knob, fader, button or key of an external MIDI controller
+  controls an MPC button, pad, K1-K3 or the FADER. The MPC keeps the
+  mappings after a restart. Settings > MIDI Learn shows the mappings:
+  delete them or set a button to Hold or Tap.
+  A MIDI control can also run a command: Play/Stop, Next Seq, Prev Seq or
+  Mute Track 1-16.
+- COPY (SHIFT + ERASE) can also copy the notes and pad automation of the
+  pad, in all sequences, also to another track. While you hold COPY, turn
+  K3 (Events) to Yes. Swap with Events Yes also swaps the notes. The
+  start value of Events is in Settings (Copy Pad Events): No, Yes or Last
+  Used.
+- The AIR Compressor and Bus Compressor effect pages show the gain
+  reduction, as the Mother Ducker does.
+- Default Attack: set the Amp Env Attack (0 to 127) of each new sample on
+  a pad in Settings, for example 0 for drum hits. Default Stock.
+- 16 LEVELS: when the sequence plays, the pads light up white, as the
+  normal pads do. Stock keeps the 16 Levels pads dark.
+- PAD BANK held: the pads show which banks have samples. A bank with
+  samples is red, an empty bank is dim red. The current bank stays white.
+  In Chop Mode the same for slices, on the SEQ screen for sequences.
+- Sort the list of SAMPLE SELECT and Load Project by name, date (newest
+  first) or file type, with SHIFT + B1. Folders are always at the top.
+  Each screen keeps its own sort.
+- When the memory (RAM) gets full, the MPC removes the oldest undo steps
+  one by one. You keep your last steps. Stock removes all steps at once.
+  When the internal storage gets full, the MPC removes the oldest half of
+  the undo steps.
+- Pad Double Hit Guard: for a pad that sometimes plays two times. A second
+  press of the same pad inside 15, 30 or 45 ms plays nothing. Set it in
+  Settings. Default Off.
+- Settings > Hold Mute for Track Mute = Off: MUTE stays in pad Mute mode
+  when you hold it. PAD BANK + MUTE still opens Track Mute (GitHub #107).
+- Metronome sound: SHIFT + TAP TEMPO shows a popup with the metronome
+  mode. Turn K1 to select the click sound (8 stock sounds, for example
+  Clap or Cowbell) and K3 to set the volume. Stock has no sound
+  selection on the MPC Sample.
+
+FIRMWARE 1.4 (1.4.0.8)
+
+- Install: copy the file autorun.sh and the folder autorun to the card,
+  as on firmware 1.3.0. Then turn on Developer Mode one time (SHIFT +
+  PAD 8, B2 Settings, DEV ENHANCEMENTS (BETA)). See the MANUAL, Install.
+  Warning: Developer Mode lets a computer on the USB cable change all
+  files on the MPC, without a password. Connect the MPC only to a
+  computer that you trust. See the MANUAL, "Is it safe?".
+- To start stock with the card in, push No at the start question, or
+  rename the file autorun.sh (this also works on firmware 1.3.0).
+- After Yes, the display shows the SAMPQOL logo until SampQOL OS is
+  ready.
+- VST2 effect plugins (stock Custom Plug-In Support) show in FX Select,
+  in the KNOB FX hold list and in the Insert FX list (group Plugins). You
+  can also use a plugin as an insert effect on a pad, track, submix or
+  the master. The knobs show the names of the plugin settings. The lists
+  show 64 effects at most.
+- MIDI Config: a change of the MIDI Port applies to all tracks at once.
+- SampQOL OS keeps these functions as on firmware 1.3.0, where stock 1.4
+  is different:
+  - 16 LEVELS Tune always plays chromatic, as on 1.3.0. The stock 16
+    Level scale of firmware 1.4 does not work with SampQOL OS: use 16
+    LEVELS Scale.
+  - Sample Record with K2 Seq and To Seq off adds no note to the
+    sequence. Stock firmware 1.4 adds a note at the sequence start.
+- Sample Select: set the preview volume with the stock SHIFT + K3
+  (Preview Vol). K3 without SHIFT does nothing there. On firmware 1.3.0
+  (no stock Preview Vol), K3 sets the preview volume, as before.
+
+CHANGED
+
+- SHIFT + PAD 6 opens MIDI Learn. To get the stock Half Speed back, set
+  Shift+Pad 6 to Stock in Settings (Shortcuts).
+- Pad View and Track View: the zoom is on the FADER only. FADER menu,
+  Overrides page: the line Fader Zoom is now Zoom Direction. Horizontal
+  (was Bars): the FADER zooms the bars (Pad View Steps: the Grid) and
+  SHIFT + FADER the rows. Vertical (was Rows): the other way round. A new
+  user gets Horizontal. Your own setting does not change. Up zooms in,
+  for the bars and for the rows.
+- Pad View and Track View: SHIFT + K3 transposes the selected notes (the
+  16 Levels Tune of each note; in Spread: one row up or down).
+- SampQOL OS keeps your last project in its own folder. This is so that
+  stock on firmware 1.4 does not show "Unsupported number of Tracks" at
+  start-up. Stock without SampQOL OS (no card, or No on firmware 1.4)
+  opens an empty project; your project comes back at the next start of
+  SampQOL OS. Before you stop using SampQOL OS, save your project.
+- Less CPU: Submix 2 to 8 use no CPU until you use them (route a pad or
+  track to them, or change one of their settings). When a sequence plays,
+  this saves about 2.5 % of one CPU core. The sound does not change.
+- CPU/RAM Monitor, Warn Only: the bar shows an audio dropout (XRUN) only
+  when you can hear it, for 3 seconds. The bar for a high audio load or
+  RAM use goes away after 5 calm seconds (was 10). On firmware 1.4 the bar
+  does not show for RAM use: the stock "Low Memory" message warns for
+  that.
+- Insert FX list: when you load an effect, UNDO and REDO show the effect
+  name and the slot (for example "Color Comp." and "Slot 1 T01"), not
+  "Assign Insert".
+- Firmware 1.4: Vintage Emulator has a Mix knob (K2) for all types:
+  MPC3000, MPC60, SP1200 and SP1200 Ring. Turn it down to blend the dry
+  sound back in. It works in Knob FX and as an insert, and the project
+  saves it. Firmware 1.3.0: only SP1200 Ring has the Mix knob, on the
+  effect page of the insert (see KNOWN ISSUES).
+- The key of a pad follows its Tune. The Tune page (SHIFT + K2) and the
+  Tuner Key page show the key that the pad plays: the key of the sample
+  plus the Semi and Fine Tune of the pad. Example: a sample in A min with
+  Semi +3 shows C min. The sample keeps its own key in the project and the
+  WAV file.
+- MIDI out: a track with the MIDI channel Glob. (the default) sends the
+  16 LEVELS Scale and Tune notes that you hear, with all chord tones and
+  the Arp.
+- Stems Separation: each stem pad starts as a copy of the source pad, with
+  its Tune, Warp, envelope, filter, pan and the other pad settings. Mute
+  Grp is Off, so the stems do not cut each other. When the source pad has
+  insert FX, you choose: No FX or Copy FX (each stem pad gets the FX).
+- Export: when a file cannot be saved, the error tells you if the SD card
+  has a fault ("Try another SD card") or was removed. The MPC shows this
+  only when it is sure that the card is the cause.
+
+FIXED
+
+- Pad View: Paste on another track works at the same step and pad
+  row as the copy. Before, when that track had notes there, Paste did
+  nothing.
+- Export: the mixdown and the stems have sound after you used the Song
+  screen. In 0.4.2, the first export after a visit to a Song screen with
+  steps gave a file of silence.
+- Pad View and Track View: K1 (Nudge) moves a note on the first step of a
+  page back, also after a paste. The view follows the note. Before, such a
+  note moved only forward.
+- Pad View and Track View, while the sequence plays with Follow Playhead:
+  when the view shows another page than the cursor, the first knob turn
+  now shows the page of the cursor and edits nothing. Before, the knobs
+  changed a note that you could not see, and K2 / K3 started from the
+  wrong length and velocity.
+- Pad View: when you zoom in on the bars, the cursor stays on its place.
+  Before, a cursor in the second half of the sequence could jump back to
+  the end of the first half.
+- New track (PAD BANK + turn): the audio no longer stops for a short
+  time. Before, each new track repainted all pad lights 128 times, and
+  the CPU/RAM Monitor could show the orange XRUN bar.
+- Pad Color (Do It! on a pad) and the stock All Pads Color: the audio no
+  longer stops for a short time, also not at Undo. Before, the pad
+  lights were repainted up to 130 times in one go.
+- Dup. Track with events: a note that you add in Step Edit on the copy
+  stays. In 0.4.2, notes added right after the Dup. Track (or after its
+  Redo) were lost until you selected another track and back.
+- Dup. Track with events: REDO brings back the note edits on the copy.
+  After UNDO past the Dup. Track and REDO, the copy lost all later note
+  edits (velocity, tune, Time Correct); the source track kept them.
+- Resample Pad: SHIFT always shows Pad FX (B2) and Knob FX (B3), also
+  when the effect is off. In 0.4.2, SHIFT showed them only with the
+  effect on.
+- 16 USB Outputs On: the input monitor (AUDIO IN) plays on USB 1-2.
+  Before, you heard the input only on the main outputs, not over USB.
+- Sample Select: a kit with an MP3, FLAC, AIFF or OGG preview file in
+  [Previews] plays it. Before, only a WAV preview played.
+- Auto Key: Redo of a new sample (Sample Select, Sample Record, Resample)
+  brings its key back. Before, the sample came back with key Off.
+- A MIDI keyboard plays the current track after a project loads. A project
+  saved without an armed track stayed silent for external notes until you
+  selected another track.
+- ERASE + pad asks first for a pad with notes or automation, also after an
+  update from a version before 0.4.0. The old setting Off erased the pad
+  at once. The update sets Pads With Events one time.
+- Stems Separation: each stem gets the tempo of the source sample. Each
+  stem had its own guessed tempo, so with Warp the stems played at
+  different speeds.
+- The FADER MIDI CC Number and MIDI CC Channel stay as you set them after
+  a restart. In 0.4.0 to 0.4.2 they went back to CC 7 and channel 1 at
+  each start.
+- SAMPLE RECORD: after ERASE + pad on the SAMPLE RECORD screen, the pad
+  records again. In 0.4.0 to 0.4.2 that pad did not record until you
+  restarted the MPC.
+- View Follow Playhead: the Pad View and the Track View go to the next
+  page at the moment the playhead gets there. Before, the old page stayed
+  on the screen for a short time without the playhead line.
+- A rare crash when you turn off the MPC is gone.
+
+FIXED (STOCK PROBLEMS)
+
+- A rare crash at a project load, SEQ COPY or Undo of Clear Seq is gone.
+  Stock read the time signature of the sequence on the audio thread while
+  the MPC changed it.
+- 16 LEVELS Tune and Scale with Note On: when you release a pad, the note
+  of the next pad that you hold keeps its length in a recording, as you
+  hear it, also with a Chord and fast pad changes. Stock ended that note
+  too, so it recorded much shorter than you played it.
+- SEQ COPY: after Undo and Redo of a copy, the copy keeps the edits that
+  you made on it later. After Undo of a copy, Undo also works again for the
+  edits that you made on the target before the copy. Stock lost these edits
+  on Redo, and their Undo did nothing.
+- Clear Seq and Song "Convert to Sequence": the same fix as for SEQ COPY.
+  After Undo and Redo, the sequence keeps the edits and recordings that you
+  made on it later. After Undo of a Clear Seq, Undo also works again for
+  the edits that you made before the clear.
+
+KNOWN ISSUES
+
+- The EQ page does not record automation: the MPC records no EQ knob
+  moves.
+- Firmware 1.3.0: when you change the MIDI Port in MIDI Config, only the
+  current track changes. Select each other track one time to send it on
+  the new port.
+- Firmware 1.3.0: the Vintage Emulator Mix (K2) is only for the type
+  SP1200 Ring, on the effect page of the insert, not in Knob FX. The other
+  types play 100 % wet, as in stock.
 
 Version 0.4.2 (23 November 2026)
 --------------------------------
