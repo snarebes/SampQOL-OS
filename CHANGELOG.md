@@ -1,11 +1,11 @@
-SampQOL OS Release Notes
+SampQOL Release Notes
 ========================
 
-SampQOL OS is a mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8.
+SampQOL is a mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8.
 It starts from the SD card and does not change the stock firmware.
 Without the SD card, the MPC starts as stock.
 
-The notes of version 0.1.4.7 show all that SampQOL OS does differently
+The notes of version 0.1.4.7 show all that SampQOL does differently
 from stock 1.3.0. Each later version shows what changed.
 See the MANUAL for how to use each function.
 
@@ -14,8 +14,42 @@ tracks, submixes, inserts, EQ, mutes) do not work there.
 Tested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12.
 MPC One, Live and X are not tested yet.
 
-SampQOL OS (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.
+SampQOL (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.
 Akai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.
+
+Version 0.5.1 (4 December 2026)
+-------------------------------
+
+All changes since version 0.5.0.
+
+NEW
+
+- Firmware 1.4: a message tells you when a VST2 plugin is in the wrong
+  folder on the SD card (for example one folder too deep). The MPC does
+  not load such a plugin, and stock shows no message.
+
+FIXED
+
+- Firmware 1.3.0: a change of the MIDI Port in MIDI Config applies to all
+  tracks at once, as on firmware 1.4. Before, only the current track
+  changed.
+- Firmware 1.4: when the VST2 plugin of the Knob FX is gone (SD card out,
+  plugin removed), the Knob FX is LP Filter, as in stock. It changed to the
+  next plugin in the list.
+
+FIXED (STOCK PROBLEMS)
+
+- 16 LEVELS Tune and Scale: when a recorded note overlaps the next note of
+  the same pad, the next note plays to its end. Stock stopped it at the end
+  of the first note (Mono pads).
+
+KNOWN ISSUES
+
+- The EQ page does not record automation: the MPC records no EQ knob
+  moves.
+- Firmware 1.3.0: the Vintage Emulator Mix (K2) is only for the type
+  SP1200 Ring, on the effect page of the insert, not in Knob FX. The other
+  types play 100 % wet, as in stock.
 
 Version 0.5.0 (3 December 2026)
 -------------------------------
@@ -24,12 +58,12 @@ All changes since version 0.4.2.
 
 HIGHLIGHTS
 
-- One SD card runs SampQOL OS on the MPC Sample firmware 1.3.0.12 and
+- One SD card runs SampQOL on the MPC Sample firmware 1.3.0.12 and
   1.4.0.8. The mod finds the firmware by itself.
 - Firmware 1.4 (1.4.0.8): at each start, the MPC asks if it
-  can start SampQOL OS. Push Yes for SampQOL OS, or No for stock. You do
+  can start SampQOL. Push Yes for SampQOL, or No for stock. You do
   not have to take the card out to start stock. On firmware 1.3.0,
-  SampQOL OS starts by itself, as before.
+  SampQOL starts by itself, as before.
 - Firmware 1.4: VST2 effect plugins (for example the free HS Effects of
   Henry Skillz) work as Knob FX and as insert effects.
 - MIDI Learn: an external MIDI controller controls the buttons, pads,
@@ -90,7 +124,7 @@ FIRMWARE 1.4 (1.4.0.8)
   computer that you trust. See the MANUAL, "Is it safe?".
 - To start stock with the card in, push No at the start question, or
   rename the file autorun.sh (this also works on firmware 1.3.0).
-- After Yes, the display shows the SAMPQOL logo until SampQOL OS is
+- After Yes, the display shows the SAMPQOL logo until SampQOL is
   ready.
 - VST2 effect plugins (stock Custom Plug-In Support) show in FX Select,
   in the KNOB FX hold list and in the Insert FX list (group Plugins). You
@@ -98,10 +132,10 @@ FIRMWARE 1.4 (1.4.0.8)
   the master. The knobs show the names of the plugin settings. The lists
   show 64 effects at most.
 - MIDI Config: a change of the MIDI Port applies to all tracks at once.
-- SampQOL OS keeps these functions as on firmware 1.3.0, where stock 1.4
+- SampQOL keeps these functions as on firmware 1.3.0, where stock 1.4
   is different:
   - 16 LEVELS Tune always plays chromatic, as on 1.3.0. The stock 16
-    Level scale of firmware 1.4 does not work with SampQOL OS: use 16
+    Level scale of firmware 1.4 does not work with SampQOL: use 16
     LEVELS Scale.
   - Sample Record with K2 Seq and To Seq off adds no note to the
     sequence. Stock firmware 1.4 adds a note at the sequence start.
@@ -121,11 +155,11 @@ CHANGED
   for the bars and for the rows.
 - Pad View and Track View: SHIFT + K3 transposes the selected notes (the
   16 Levels Tune of each note; in Spread: one row up or down).
-- SampQOL OS keeps your last project in its own folder. This is so that
+- SampQOL keeps your last project in its own folder. This is so that
   stock on firmware 1.4 does not show "Unsupported number of Tracks" at
-  start-up. Stock without SampQOL OS (no card, or No on firmware 1.4)
+  start-up. Stock without SampQOL (no card, or No on firmware 1.4)
   opens an empty project; your project comes back at the next start of
-  SampQOL OS. Before you stop using SampQOL OS, save your project.
+  SampQOL. Before you stop using SampQOL, save your project.
 - Less CPU: Submix 2 to 8 use no CPU until you use them (route a pad or
   track to them, or change one of their settings). When a sequence plays,
   this saves about 2.5 % of one CPU core. The sound does not change.
@@ -424,7 +458,7 @@ CHANGED FUNCTIONS
   and yellow, the same green as the tracks in Track Mute.
 - Submixes 2-8 that no pad or track goes to use less CPU.
 - When a file in the autorun folder is not the file of the release zip,
-  SampQOL OS does not start (as before). The file autorun/logs/events.log
+  SampQOL does not start (as before). The file autorun/logs/events.log
   then shows "pin check failed".
 - Chop Mode Extract: the recorded chop notes go to the new chop pads, in
   every sequence (K3 Events Yes). Before, they stayed on the chopped pad.
@@ -572,14 +606,14 @@ KNOWN ISSUES
 - A project with a different time signature per sequence opens with one
   time signature for all sequences on a stock MPC Sample, and with Time Sig
   set to All.
-- Without SampQOL OS (also on the MPC Live), the pad mutes of each sequence
+- Without SampQOL (also on the MPC Live), the pad mutes of each sequence
   do not play. The pads have the mutes of the save in all sequences.
 - Mute notes uses the probability of the note: a muted note has probability
   0, and unmute sets it to 100 %. The MPC Sample has no probability, so you
   do not lose anything there. On an MPC with probability (MPC Live, One, X):
   a muted note shows 0 %, and a note that you mute and unmute on the MPC
   Sample loses its old probability.
-- Without SampQOL OS (also on the MPC Live), a Chop Mode recording with
+- Without SampQOL (also on the MPC Live), a Chop Mode recording with
   Note On can stop a slice too early: at the end of the slice before it.
 
 Version 0.3.0 (14 November 2026)
@@ -870,12 +904,12 @@ KNOWN ISSUES
 - A project with a track or submix on a USB output: with 16 USB Outputs
   Off, or on a stock MPC Sample, the load shows "Unsupported Outputs".
   RESOLVE sets these outputs to the Master.
-- Without SampQOL OS, a track with its own MIDI channel sends the 16 Levels
+- Without SampQOL, a track with its own MIDI channel sends the 16 Levels
   source note, not the real note. A track with MIDI Off sends as MIDI
   Config sets.
-- Without SampQOL OS, a pad mute always sounds as Mute Type Audio.
-- Without SampQOL OS, a pad with Stereo plays both channels.
-- Without SampQOL OS, the track mutes of each sequence do not play (also
+- Without SampQOL, a pad mute always sounds as Mute Type Audio.
+- Without SampQOL, a pad with Stereo plays both channels.
+- Without SampQOL, the track mutes of each sequence do not play (also
   after Song Export). All tracks sound.
 - "Insufficient space on drive" is about the internal storage, not the SD
   card. See Troubleshooting in the MANUAL.
@@ -1083,7 +1117,7 @@ CHANGED FUNCTIONS
 - Stock project: if not all pads used the Knob FX on stock, the Knob FX
   starts bypassed. Then no pad gets an effect that it did not have on
   stock. If all pads used it, it stays on.
-- If SampQOL OS stops during SD Card Access, the computer loses the card
+- If SampQOL stops during SD Card Access, the computer loses the card
   before the MPC uses it again, so the two never use the card at the same
   time.
 - After a crash, autorun/logs/last-exit.log on the card holds the crash
@@ -1218,12 +1252,12 @@ KNOWN ISSUES
   own volume or filter value in another sequence can go back to the old
   value after the next start. This occurs when the project saves while
   the sequence with the fade is selected. Set the value again.
-- Without SampQOL OS, a track with its own MIDI channel sends the 16 Levels
+- Without SampQOL, a track with its own MIDI channel sends the 16 Levels
   source note, not the real note. A track with MIDI Off sends as MIDI
   Config sets.
-- Without SampQOL OS, a pad mute always sounds as Mute Type Audio.
-- Without SampQOL OS, a pad with Stereo plays both channels.
-- Without SampQOL OS, the track mutes of each sequence do not play (also
+- Without SampQOL, a pad mute always sounds as Mute Type Audio.
+- Without SampQOL, a pad with Stereo plays both channels.
+- Without SampQOL, the track mutes of each sequence do not play (also
   after Song Export). All tracks sound.
 - "Insufficient space on drive" is about the internal storage, not the SD
   card. The internal storage always keeps about 400 MB free. A sample that
@@ -1345,7 +1379,7 @@ Version 0.1.4.9 (31 October 2026)
 
 START-UP AND SAFETY
 
-- With the SD card in, SampQOL OS starts by itself at start-up, without a
+- With the SD card in, SampQOL starts by itself at start-up, without a
   question. Without the SD card, the MPC starts as stock 1.3.0.
 - Stock with the SD card in: rename the folder "autorun" (for example to
   "autorun-off"), or move it off the top level of the card. See the MANUAL,
@@ -1563,9 +1597,9 @@ KNOWN ISSUES
 
 - A stock MPC Sample loads only the first drum track of a SampQOL project.
   Recorded pad mutes and the Track Volume do not play there.
-- Without SampQOL OS, the Pad EQ and a Hidden master effect do not play, and
+- Without SampQOL, the Pad EQ and a Hidden master effect do not play, and
   the Kill EQ insert plays as a PEQ 2-Band, 2-Shelf (no kill).
-- Without SampQOL OS, a chord on one pad in Note On mode stops at the
+- Without SampQOL, a chord on one pad in Note On mode stops at the
   shortest note.
 - The Knob FX is global: it is on the master, and all pads play through
   it. You cannot select pads for the Knob FX one by one, as in stock
