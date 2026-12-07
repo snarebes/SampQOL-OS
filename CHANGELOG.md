@@ -45,6 +45,23 @@ FIXED (STOCK PROBLEMS)
 
 KNOWN ISSUES
 
+- Firmware 1.4: the MPC can restart when you mute or unmute a track
+  while you record (REC + PLAY), in Track Mute mode (hold MUTE) or with B3
+  (Mute) in the Ch. Mixer. Until the fix: set Settings > Mute Type to
+  Event, or set the mutes before you record. Fixed in the next version.
+- Firmware 1.4: after a start, the first FX Select or Insert FX list can
+  stop the screen for up to a minute. SampQOL reads the folders of the SD
+  card to find plugins in the wrong folder. Wait: the screen continues and
+  the list opens. Fixed in the next version.
+- Firmware 1.4: in Song mode, the MPC can restart after B2 (Remove) and
+  UNDO. Fixed in the next version.
+- Firmware 1.4: a sequence name ("Intro", "Verse") is lost when you load
+  the project: stock 1.4 changes it to "Seq A01" etc. The name is in the
+  saved project. Fixed in the next version.
+- Pad View, Steps on: a note a few ticks before a grid line (for example
+  after live recording) lights the pad of the step before it, mostly after
+  a FADER zoom. The screen shows the note on the right step. Fixed in the
+  next version.
 - The EQ page does not record automation: the MPC records no EQ knob
   moves.
 - Firmware 1.3.0: the Vintage Emulator Mix (K2) is only for the type
@@ -272,6 +289,19 @@ FIXED (STOCK PROBLEMS)
 
 KNOWN ISSUES
 
+- Firmware 1.4: the MPC can restart when you mute or unmute a track
+  while you record (REC + PLAY), in Track Mute mode (hold MUTE) or with B3
+  (Mute) in the Ch. Mixer. Until the fix: set Settings > Mute Type to
+  Event, or set the mutes before you record. Fixed in the next version.
+- Firmware 1.4: in Song mode, the MPC can restart after B2 (Remove) and
+  UNDO. Fixed in the next version.
+- Firmware 1.4: a sequence name ("Intro", "Verse") is lost when you load
+  the project: stock 1.4 changes it to "Seq A01" etc. The name is in the
+  saved project. Fixed in the next version.
+- Pad View, Steps on: a note a few ticks before a grid line (for example
+  after live recording) lights the pad of the step before it, mostly after
+  a FADER zoom. The screen shows the note on the right step. Fixed in the
+  next version.
 - The EQ page does not record automation: the MPC records no EQ knob
   moves.
 - Firmware 1.3.0: when you change the MIDI Port in MIDI Config, only the
