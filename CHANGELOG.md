@@ -17,6 +17,106 @@ MPC One, Live and X are not tested yet.
 SampQOL (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.
 Akai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.
 
+Version 0.5.2 (7 December 2026)
+-------------------------------
+
+All changes since version 0.5.1.
+
+NEW
+
+- Settings > USB 48 kHz (Beta): the USB audio runs at 48 kHz. Phones that
+  mix at 48 kHz (for example the Google Pixel 8a) send USB audio with no
+  clicks. The USB input is 1 ms later. Firmware 1.4.0.8 only.
+- Chop Mode: when the sequence plays a slice, its pad lights up white, as
+  the normal pads do. In stock, the slice pads do not light up.
+- A short audio overload (a click or a dropout) gives a line in the file
+  spikes.log in autorun/logs on the SD card. Send this file with a report
+  of clicks.
+- Explode does not start when the new tracks would fill the memory.
+  Pad effects count too.
+- Pad View: SHIFT + ENCODER goes from pad 16 on to pad 1 of the next bank
+  (A16 to B01, H16 to A01), as in MPC OS 3.9.1. Settings > Pad View Scroll
+  = Current Bank: back to pad 1 of the same bank, as before.
+- Settings: new setting Step Edit Step 1. In the Pad View with Steps on,
+  step 1 can now be on the top left pad (pad 13), as you read a page. The
+  default stays Bottom Left (Pad 1).
+- MIDI Learn: new Learn Commands for the mixer. A MIDI fader or knob can
+  set Track Volume 1-16, Track Pan 1-16, Submix Volume 1-8, Submix Pan
+  1-8 or Master Volume, also when that track is not selected. A MIDI
+  button can do Solo Track 1-16 and Solo Submix 1-8. Volume uses Fader
+  Takeover, Pan uses Parameter Takeover. One UNDO sets back one move,
+  also when you move more faders together. While you record, the moves
+  become automation.
+
+CHANGED
+
+- Auto Save waits for a pause. Stock saves the project every 10 seconds
+  while you work, and then the screen and the pads stop for a short time
+  (longer with many tracks). SampQOL saves when you did nothing for 3
+  seconds. When you play without a pause, it saves at least once a minute.
+- Pad View and Track View: a note belongs to its nearest step. Up to half
+  a step early or late, it stays on its step; more moves it to the next
+  step. The length of the note no longer counts. Before, a short note could
+  belong to the step before, so its pad lit on another step than the one
+  that a tap changes. The pads (Steps), the cursor, a selection, Copy and
+  ERASE now always agree. The screen still shows each note at its real time.
+- Pad View Spread: the Tune rows show the highest value at the top, as on
+  the pads. SHIFT + K3 to the right moves the notes up.
+- Explode needs the sequence stopped. While the
+  sequence plays, the question says: Press STOP first.
+
+FIXED
+
+- Export with stems: the export no longer stops at 0 % (issue #129). In
+  0.5.1, a file after the first could stay at 0 %, and then the power
+  key did not work. Now the MPC waits a short time (about 0.3 s) between
+  two files.
+- 16 Levels Scale: when the Chord stops (Chord Off, Scale off or 16 LEVELS
+  off), a pad that the Chord set to Poly goes back to Mono. A pad that you
+  set to Poly yourself stays Poly. In 0.5.1, the pad stayed in Poly: notes
+  rang on, used more voices and more CPU.
+- Explode of a track with many pad effects uses much less memory (about
+  1/4). In 0.5.1, it could fill the memory: on firmware 1.3.0 the MPC
+  restarted, on firmware 1.4 Explode stopped ("Not enough memory") and
+  UNDO after it restarted the MPC.
+- MIDI out: STOP ends every 16 Levels note that a Glob. track sent. In
+  0.5.1, such a note could stay on in the external synth after STOP.
+- MIDI out: when two tracks on the same MIDI channel play the same note,
+  each note-on gives a new attack and the note ends. In 0.5.1, one note
+  could stay on in the external synth.
+- Firmware 1.4: a track mute while you record (REC + PLAY) no longer
+  restarts the MPC. In 0.5.0 and 0.5.1, a mute or unmute in Track Mute
+  mode or in the Ch. Mixer with Mute Type Audio made the MPC restart.
+- Pad View and Track View: a note that starts on an earlier page and
+  continues into the page shows from the left edge, with a notch. In 0.5.1,
+  at a fine zoom, such a note could show on no page.
+- Firmware 1.3.0: Delete Track and Explode work after every start. In
+  0.5.1, the MPC could restart (rarely) when they deleted a track.
+- Firmware 1.4: the first FX Select or Insert FX list after a start opens
+  at once. In 0.5.1, the screen could stop for up to a minute while
+  SampQOL looked for plugins in the wrong folder.
+- Firmware 1.4: in Song mode, the MPC sometimes restarted when the song
+  rows changed, mostly after Insert, B2 (Remove), UNDO or REDO. The Song
+  rows now also show the sequence name ("A01 Intro"), as on firmware 1.3.0.
+- Firmware 1.4: a sequence name ("Intro", "Verse") stays after Load
+  Project. Stock 1.4 changes the name of every used sequence to "Seq A01"
+  etc. at a load. A default name still gets the stock name.
+- Pad View, Steps on: a pad lights for the same step where the screen
+  shows the note. In 0.5.1, a note a few ticks before a grid line (for
+  example after live recording) lit the step before it, mostly after a
+  FADER zoom. Then a lit pad played no note when the playhead was on it.
+- COPY to another track: the same pad as the source pad now shows on the
+  display, for example "Copy from A01 to Track 02 A01". Before, the display
+  did not change for that pad, but the copy was made.
+
+KNOWN ISSUES
+
+- The EQ page does not record automation: the MPC records no EQ knob
+  moves.
+- Firmware 1.3.0: the Vintage Emulator Mix (K2) is only for the type
+  SP1200 Ring, on the effect page of the insert, not in Knob FX. The other
+  types play 100 % wet, as in stock.
+
 Version 0.5.1 (4 December 2026)
 -------------------------------
 
@@ -53,8 +153,10 @@ KNOWN ISSUES
   stop the screen for up to a minute. SampQOL reads the folders of the SD
   card to find plugins in the wrong folder. Wait: the screen continues and
   the list opens. Fixed in the next version.
-- Firmware 1.4: in Song mode, the MPC can restart after B2 (Remove) and
-  UNDO. Fixed in the next version.
+- Firmware 1.4: in Song mode, the MPC can restart when the song rows
+  change, mostly after Insert, B2 (Remove), UNDO or REDO. Until the fix: do
+  not use UNDO, REDO and B2 (Remove) on the Song screen. Fixed in the next
+  version.
 - Firmware 1.4: a sequence name ("Intro", "Verse") is lost when you load
   the project: stock 1.4 changes it to "Seq A01" etc. The name is in the
   saved project. Fixed in the next version.
@@ -293,8 +395,10 @@ KNOWN ISSUES
   while you record (REC + PLAY), in Track Mute mode (hold MUTE) or with B3
   (Mute) in the Ch. Mixer. Until the fix: set Settings > Mute Type to
   Event, or set the mutes before you record. Fixed in the next version.
-- Firmware 1.4: in Song mode, the MPC can restart after B2 (Remove) and
-  UNDO. Fixed in the next version.
+- Firmware 1.4: in Song mode, the MPC can restart when the song rows
+  change, mostly after Insert, B2 (Remove), UNDO or REDO. Until the fix: do
+  not use UNDO, REDO and B2 (Remove) on the Song screen. Fixed in the next
+  version.
 - Firmware 1.4: a sequence name ("Intro", "Verse") is lost when you load
   the project: stock 1.4 changes it to "Seq A01" etc. The name is in the
   saved project. Fixed in the next version.
