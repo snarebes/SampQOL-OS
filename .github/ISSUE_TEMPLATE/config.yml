@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Feature request without GitHub
+  - name: No GitHub account? Post on Reddit
     url: https://www.reddit.com/r/SampQOL/
-    about: No GitHub account? Post your request in the pinned Feature requests thread.
+    about: Post your feature request in the pinned "Feature requests" thread on r/SampQOL.
