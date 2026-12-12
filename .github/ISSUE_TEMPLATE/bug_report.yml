@@ -64,6 +64,13 @@ body:
     validations:
       required: true
   - type: textarea
+    id: logs
+    attributes:
+      label: Crash logs
+      description: Did the MPC crash or restart by itself? Drag the files from the folder autorun/logs on the SD card into this box (last-exit.log and events.log).
+    validations:
+      required: false
+  - type: textarea
     id: extra
     attributes:
       label: Anything else?
