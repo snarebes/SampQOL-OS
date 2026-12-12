@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest an idea for SampQOL
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time! A few pointers:
+        - **Search first.** If your idea is already here, add your use case to that issue.
+        - **Check the scope.** SampQOL improves the existing workflow on the MPC Sample. Requests that need new hardware, a whole new engine, or that help only a very small group will probably not make it.
+        - **No promises, no timelines.** I read every request, but this is a side project.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      placeholder: "I want to do X, but now I have to do Y and Z."
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's in the way now?
+      description: Start with the problem, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: ux
+    attributes:
+      label: How would you like it to work?
+      description: Which buttons, screens or knobs? A short step-by-step is great. It does not need to be perfect.
+    validations:
+      required: false
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often do you run into this?
+      options:
+        - Every session
+        - Often
+        - Sometimes
+        - Rarely
+    validations:
+      required: false
