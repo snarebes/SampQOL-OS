@@ -1,0 +1,72 @@
+name: Bug report
+description: Something does not work as it should
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! A few pointers:
+        - **Search first.** If the bug is already here, add your details to that issue.
+        - **One bug per issue.** Two problems? Open two issues.
+        - **Steps matter most.** If I can make the bug happen on my MPC, I can usually fix it.
+        - **Check stock if you can.** Does it also happen without SampQOL? Firmware 1.4: push **No** at the start question. Firmware 1.3.0: start without the card.
+  - type: input
+    id: sampqol_version
+    attributes:
+      label: SampQOL version
+      description: With SampQOL running, push SHIFT + PAD 8. The version shows at the top right.
+      placeholder: "0.5.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: firmware
+    attributes:
+      label: MPC firmware
+      options:
+        - "1.4.0.8"
+        - "1.3.0.12"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What did you do, step by step? Name the buttons, screens and knobs.
+      placeholder: |
+        1. Open a new project
+        2. Push SHIFT + ...
+        3. Turn K1 to ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: For example a freeze, a crash, wrong sound or a wrong screen. Does it happen every time, or only sometimes?
+    validations:
+      required: true
+  - type: dropdown
+    id: stock
+    attributes:
+      label: Does it also happen on stock (without SampQOL)?
+      options:
+        - "No, only with SampQOL"
+        - "Yes, also on stock"
+        - "I did not check"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: A video or photo of the display helps a lot. You can drag files into this box.
+    validations:
+      required: false
