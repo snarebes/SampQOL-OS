@@ -14,6 +14,7 @@ body:
     id: goal
     attributes:
       label: What are you trying to do?
+      description: Tell what you want to do on the MPC.
       placeholder: "I want to do X, but now I have to do Y and Z."
     validations:
       required: true
