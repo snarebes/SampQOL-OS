@@ -10,7 +10,7 @@ body:
         - **Search first.** If the bug is already here, add your details to that issue.
         - **One bug per issue.** Two problems? Open two issues.
         - **Steps matter most.** If I can make the bug happen on my MPC, I can usually fix it.
-        - **Check stock if you can.** Does it also happen without SampQOL? Firmware 1.4: push **No** at the start question. Firmware 1.3.0: start without the card.
+        - **Check stock if you can.** Does it also happen without SampQOL? Turn off the MPC and start it without the SD card. On firmware 1.4 you can also restart the MPC and push **No** at the "Run Autorun?" question.
   - type: input
     id: sampqol_version
     attributes:
