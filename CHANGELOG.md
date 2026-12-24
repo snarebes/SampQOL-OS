@@ -1,7 +1,7 @@
 SampQOL Release Notes
-========================
-
-SampQOL is a mod for the MPC Sample firmware 1.3.0.12 and 1.4.0.8.
+=================
+SampQOL is a mod for the MPC Sample with firmware 1.3.0.12 or 1.4.0.8.
+One SD card works on both: the mod finds the firmware itself.
 It starts from the SD card and does not change the stock firmware.
 Without the SD card, the MPC starts as stock.
 
@@ -11,11 +11,543 @@ See the MANUAL for how to use each function.
 
 A SampQOL project opens on a stock MPC Sample, but the mod functions (more
 tracks, submixes, inserts, EQ, mutes) do not work there.
-Tested on the MPC Sample with firmware 1.4.0.8 and 1.3.0.12.
-MPC One, Live and X are not tested yet.
+Tested on the MPC Sample with firmware 1.3.0.12 and 1.4.0.8.
+Importing SampQOL projects on the MPC One/Live/X is not tested yet.
 
 SampQOL (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.
 Akai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.
+
+Version 0.6 (27 December 2026)
+------------------------------
+
+All changes since version 0.5.2.
+
+HIGHLIGHTS
+
+- Keygroups: play one sample over the pads in a scale, with chords and a
+  piano roll. Load Kit loads keygroup programs, for example an Akai
+  expansion bass.
+- Layers: one pad plays up to 8 samples, for example 3 snares on one pad.
+  The layers play together, by velocity (as velocity layers on the large
+  MPC), one after the other or at random.
+- Save drumkits: save a drum track as a drumkit, with all its samples and
+  the effects of the track and the pads. Load Kit loads it again, on this
+  MPC or on another one with SampQOL.
+- Multi-Core Audio: drum and keygroup tracks play on 3 CPU cores, not on
+  1. A heavy project with many inserts clicks much less.
+- Smooth, responsive screen: the display sends only the parts of the
+  screen that change, and the play position updates 60 times per second.
+  Bars, the play position and knob values move smoothly. With thanks to
+  Kerem Kilic (Melodee).
+- Vintage MPC sound: record, resample and play with the sound of an old
+  12-bit sampler. Each project keeps its sound. With thanks to Lanny C
+  (LA-2500, MPC-600-S).
+- Mute Quantize: pad mutes, track mutes and UNMUTE ALL wait for the next
+  grid line, so a mute starts on the beat.
+- MPC 3000 timing + swing: record on the 96 PPQN grid of the MPC 3000 and
+  swing as the MPC 3000. With thanks to Lanny C (LA-2500, MPC-600-S).
+- Effect presets: load and save presets of plugins and stock effects.
+- Expansions in Sample Select: load the kits of your Akai expansions from
+  the SD card.
+- Type names on the pads, as on a (older) phone.
+
+NEW
+
+- Keygroup tracks: SAMPLE screen, B2 page, SHIFT + B3 (To Keygroup) makes
+  a keygroup track from the pad. The pads play the sample in a scale, from
+  the KEYS root of the pad: pad D01 plays the sample at its own pitch, each
+  next pad one step higher. Pad banks A to C go down the scale, E to H go
+  up. A keygroup track opens on bank D; a drum track after it gets its
+  bank back. On the B2 page, K1 sets the key, K2 the scale
+  and K3 the octave. SHIFT + K1 sets a chord: each pad plays the chord of
+  the scale.
+- Keygroup tracks: the pads of the key are orange, the other pads white.
+  During play, each note lights its pad. Tuner B3 Apply sets the root
+  note. Sample Select asks: Replace the sample in the keygroup, or make a
+  New Track. CHOP, 16 LEVELS, LOOP, pad mutes, Sample Record, Erase Pad
+  and COPY of a pad do not work on a keygroup track (hold MUTE still opens
+  Track Mute; ERASE + pad while playing erases the notes of that pad).
+  On the SAMPLE screen, SHIFT + B1 / B2 do the same as B1 / B2 (no Loop
+  Lock, no Normalize).
+- Keygroup tracks: the Pad View is a piano roll, with a piano keyboard at
+  the left. In Steps you add, copy, erase and mute notes, and SHIFT + K3
+  transposes them. Settings > Piano Roll and Piano Key Names set what it
+  shows.
+- Keygroup tracks: an Arp. On the Tune page, SHIFT + K2 sets the pattern
+  and SHIFT + K3 the octaves. With NOTE REPEAT, the held notes play one at
+  a time. The held pads stay lit, and the pad of each note lights up when
+  it plays. Each keygroup track keeps its own Arp.
+- FADER: on a keygroup track, Pad Volume sets the track volume. You need
+  not change the FADER menu when you go from a drum track to a keygroup
+  track.
+- Keygroup tracks have the Layers page too: up to 8 layers in each zone.
+  With more zones, the page edits the zone of the last pad that you push.
+- Load Kit of a keygroup program (.xpm or .xtd, for example an Akai
+  expansion bass) makes a keygroup track with its keygroups, velocity
+  layers, envelopes, filter and LFO. B2 (Notes) gives the new track the
+  notes of the current keygroup track, to hear them with another kit.
+  A WAV that is already in the project is not copied again.
+- Keygroup tracks have their own inserts on the Mixer (Track level). The
+  Mixer opens there: a keygroup track has no Pad level. Dup. Track copies
+  a keygroup track, with or without its events.
+- Save Keygroup: SHIFT + SAMPLE SELECT on a keygroup track saves the
+  keygroup as a .xpm program with its samples, in a new folder with the
+  name of the keygroup. Load Kit loads it again.
+- Bounce: SHIFT + B3 "Bounce" on the SAMPLE screen (or Track View,
+  SHIFT + B3 "Dupl/Bounce", then B3) on a keygroup track records its part of
+  the current sequence into one sample on a drum pad (a pad you pick, or a
+  new drum track). The pad
+  plays it at the same level, and the keygroup track is muted in that
+  sequence. One UNDO removes it.
+- SAMPLE screen, Layers page (B2): put up to 8 samples on one pad. Play
+  mode Stack, Velocity, Cycle or Random. Each layer has its own level,
+  tune, offset and velocity range. The project stays a normal MPC project:
+  a stock MPC Sample plays the layers too.
+- Layers page, Sample Select: push your pad to try the file in the full
+  pad, with all its layers and effects. Push the ENCODER to keep the file.
+  B1 (Back) puts the old sample back.
+- Layers page (drum track): copy the layers of a different pad onto your
+  pad. Try each pad and hear it before you keep it.
+- Settings > Layers Page: Hide hides the Layers page on a drum track (B2
+  shows Tune and Play only, as in stock). The layers of a pad still play.
+  A keygroup track always has its Layers page. Default Show.
+- Load Kit on a .xpm or .xtd file loads the layers of each pad (up to 8)
+  with their settings: velocity range, level, pan, tune, start, end,
+  reverse and play mode. The pad volume and pan, the Amp Env, the Filt Env
+  and the filter (type, cutoff, resonance) of the kit also load. Also
+  the mute group, Mono / Poly, Sample Play (One Shot, Note On) and Warp
+  (sample tempo, stretch, Seq) of each pad. While the sequencer records,
+  Load Kit does not load and asks you to stop the recording first.
+- Load Kit on a .xpm or .xtd file also loads the loop of each layer
+  (Forward, Ping-pong, Rev Loop and the loop start). Save Drumkit saves it.
+- Resample one pad on a pad with layers: keep the layers (one new sample
+  for each layer), only layer 1, or all layers in one sample.
+- Multi-Core Audio: drum and keygroup tracks play on 3 CPU cores, not on
+  1. A heavy project with many inserts clicks much less. Turn it off in
+  Settings > Multi-Core Audio (it applies after a restart).
+- Settings > Sound: Vintage MPC. All pads play as on an old 12-bit sampler
+  (pitch without interpolation). Recordings and resamples get the same
+  sound. Each project keeps its Sound. With thanks to LA-2500 (MPC-600-S).
+- Vintage MPC sound when you load or resample: Settings > Load Sound
+  (Sample Select), Settings > Drumkit / Keygroup Sound (Load Kit) and
+  Resample Pad K2 give each new sample a 12-bit / 29.76 kHz sound. Drumkit
+  / Keygroup Sound Always Ask (default) asks at each Load Kit.
+- Input FX page, K2 and K3: the rate (7 to 44.1 kHz) and bits (4 to 24) of
+  a recording. SHIFT + K2 and SHIFT + K3 set normalize and anti-alias.
+  44.1 kHz / 24 bit is Clean, as in stock. The take becomes a real sample
+  in that format, also with To Seq and Looper. With thanks to LA-2500
+  (MPC-600-S).
+- Mute Quantize: while the sequence plays, pad mutes, track mutes and
+  UNMUTE ALL wait for the next grid line, so a mute starts on the beat. A
+  recording puts the mute on the line. Turn it on in Track Mute (B1) or in
+  Settings.
+- Settings > Timing + Swing: MPC 3000. The sequencer records on the 96
+  PPQN grid of the MPC 3000, and Swing (Time Correct, Rec Quantize, Note
+  Repeat) swings as the MPC 3000. RT Swing (SEQ, K3) moves in the 13 MPC
+  3000 swing steps of the 1/16 grid. With thanks to LA-2500 (MPC-600-S).
+- Explode: B2 in the question picks This Seq or All Seqs. All Seqs uses
+  the notes of all sequences: each pad gets one track with its notes in
+  each sequence, and the old track is muted in each sequence where it has
+  notes. During Explode the MPC shows its progress, and after it the
+  number of new tracks.
+- Step Edit (Pad View and Track View): 16 LEVELS works. Play and record
+  with Velocity, Filter, Tune or Scale, also with SEQ RECORD while the
+  sequence is stopped. Not on keygroup tracks and not with Steps on.
+- Pad View Spread of a chopped pad, Steps off: the pads play the slices,
+  as in Chop Mode. Pad 1 plays slice 1, PAD BANK B plays slices 17 to 32.
+  Note Repeat and recording play the slice too. With the sequence
+  stopped, REC + a pad adds that slice at the cursor, as in the Pad View.
+  The pads light as in Chop Mode, and a slice that plays lights up white.
+- Pad View and Track View: MUTE on notes of a muted track (for example the
+  old track after Explode) shows "Track Muted". Unmute the track in Track
+  Mute.
+- Hold SEQ and push PAD BANK (or hold PAD BANK, then SEQ): select the
+  sequence bank without the SEQ screen, also on the Pad FX, Flex Beat and
+  SEQ screens. A tap = the next bank; hold PAD BANK and push pad 1-8 =
+  bank A-H. Pads 1-8 show which banks have sequences: yellow = used, dim
+  yellow = empty.
+- Song: ERASE removes the selected row, SHIFT + ERASE copies it, + and -
+  move it up and down (with UNDO). LOOP plays the current row again and
+  again while the song plays; the B2 label shows LOOP and the sequence
+  (LOOP A03), and the LOOP button lights.
+- Song: the pads light only the sequences with events, in the SEQ
+  screen colours (magenta = current).
+- Settings > Track Mutes Per Seq and Pad Mutes Per Seq: Off uses one set
+  of mutes for all sequences, as in stock. The default stays On. Restart
+  the MPC after a change.
+- Settings > FX Tails on Mute: Ring Out (with Mute Type Audio): a pad or
+  track mute stops the sound, but the delay and reverb tails of the insert
+  effects ring out. After the unmute you hear a long sample again from that
+  point.
+- Settings > Full Level Default: FULL LEVEL (SHIFT + PAD 1) is on or off
+  when the MPC starts and at New Project.
+- FULL LEVEL is kept with the project: Save Project keeps it, and it comes
+  back when you open the project or a template. A project saved before
+  keeps the FULL LEVEL that is on when you open it.
+- Settings: Tap Tempo Round rounds the tapped tempo to a whole or a half
+  BPM.
+- Save drumkits: a drum track goes into a drum program (.xpm) with a copy
+  of its samples and the insert effects of the track and the pads. SHIFT +
+  SAMPLE SELECT on a drum track asks: Sample (the stock Save Sample) or
+  Drumkit. Load Kit loads the drumkit again with the same pad values and
+  effects.
+- Expansions in Sample Select: with an SD card, B2 steps through
+  Internal, External and Expansions. Expansions opens the folder
+  Expansions on the SD card (the MPC makes it when it is not there) and
+  shows only kits and folders. Put your unpacked expansions there and
+  load a drum or keygroup kit with B3 (Load Kit). Back stops at the
+  Expansions folder. When the folder is empty, a message tells you where
+  to copy your expansions. B2 (Hide Expansions) on that message, or
+  Settings > SAMPLE BROWSER > Expansions on Sample Select B2 Off, hides
+  Expansions.
+- Quick Save: hold STOP and push PAD 16. The MPC saves the project at once
+  in its own file, with no name screen. A project that has no file yet
+  opens Save Project first.
+- Save Project with Overwrite keeps the previous version of the project.
+  If a project does not load (for example after a crash during a save),
+  Load Project offers Backup: it loads the previous version.
+- SAMPLE SELECT: kits and programs show above the audio files, below the
+  folders, in each sort.
+- Sample Select: New Folder (B3) also works on the internal storage, in
+  User and the folders in it (firmware 1.4.0.8).
+- Save Project: the folder page shows the projects of the folder, as
+  Load Project does. Push the ENCODER on a project to use its name.
+- Name screens (Save Sample, Save Project, Rename): type the name on the
+  pads, as on a phone (issue #86). Settings, Name Entry: Pads or Encoder.
+  With Pads, the screen shows no title: the name box and the pad keys are
+  bigger.
+- Save Sample, Save Project, Save Keygroup and Save Drumkit: SHIFT + B3 on the
+  folder page makes a new folder. The page then opens in it.
+- Export: the file name can show the key of the sequence, for example
+  "MyTrack - Dm.wav". The MPC finds the key from the samples that the
+  sequence plays and from the sound during play. When it is not sure, it
+  asks for the key before the export. You can set the key of each
+  sequence by hand; the project keeps it.
+- Effect presets: on the effect page of an insert, B2 Preset opens the
+  presets of the effect. A plugin has its own presets or preset files
+  (.xpl) in its Presets folder. Hold B2 and turn the ENCODER for the
+  previous or next preset.
+- MPC 3 factory presets for the stock effects: copy the effect folders of
+  your own MPC 3 software to the SD card, in Plugin Presets/Factory. B2
+  Preset shows them.
+- Save your own effect presets: SHIFT + B2 Save on the effect page, for
+  plugins, stock effects and Kill EQ. They go to the SD card, in the MPC
+  preset format. Rename and Delete them in the preset list.
+- MIDI Learn of insert effects: in Learn mode, turn K1-K3 (or SHIFT +
+  K1-K3) or push B3 (Bypass) on the effect page of an insert. Then a MIDI
+  knob controls that knob, or a MIDI button turns the effect on or off,
+  on every screen. It works for pad, track, submix and master inserts.
+  UNDO sets a move back, and with REC + PLAY the moves become automation
+  (not on the master).
+- MIDI Learn > Learn Command: Knob FX K1-K3 and Knob FX SHIFT+K1-K3. A
+  MIDI knob controls the Knob FX on every screen, also when KNOB FX is off.
+- MIDI Learn of Input FX: Learn Command "Input FX On/Off" turns all input
+  effects on or off on every screen, as B2 on the Input FX page. On the
+  effect page of an Input FX slot, learn K1-K3, SHIFT + K1-K3 and B3
+  (Bypass), as for the other inserts. For example, a MIDI foot switch
+  turns the amp, the delay or the reverb on the input on or off while you
+  play.
+- Settings > Knobs Send MIDI CC: K1-K3 send a MIDI CC, as the FADER does with
+  MIDI CC. Use them to control a DAW or a plugin. Off by default. A Shortcut
+  (SHIFT + a pad) can switch it On and Off.
+- Ch. Mixer, Input strip: K3 sends the input monitor to Direct, a submix
+  or the Master. You hear the input through the effects of that bus, for
+  example to play a synth through the same master as the beat. The
+  recording keeps only the input and its Input FX. The project keeps the
+  setting. B3 on the Input strip sets the Monitor (Off, Auto, On) and K2
+  the Source (Mic, Rear, USB, Resample, Rear+USB, ...), as on SAMPLE
+  RECORD.
+- The display sends only the parts of the screen that change, without
+  tearing, and the play position (SEQ screen and waveform) updates 60
+  times per second. Bars, the play position and knob values move more
+  smoothly. With thanks to Kerem Kilic (Melodee).
+- SAMPLE Trim page and Chop Mode: the waveform zooms and moves smoothly
+  to its new place (about 0.2 s). The line stays on the waveform. Small
+  ENCODER steps show at once. With thanks to Kerem Kilic (Melodee).
+- SAMPLE screen: a faint grey zero line in the waveform. Zoom in to see
+  where the wave crosses zero, for Start and End points without a click.
+  Settings > Zero Line turns it off.
+- Settings > B1 Page Mix: Hide removes the Mix page from the SAMPLE screen.
+  B1 then steps through Trim > Amp Env > Tail (on a keygroup track: Trim >
+  Amp Env). The labels and the page dots show only these pages. Volume, Pan
+  and Kit Volume of the Mix page are also on the Mixer. When you set Hide
+  while the Mix page shows, the screen goes to Trim. Default Show, as in
+  stock.
+- A log for freezes: when the screen or the sound stops, SampQOL writes
+  hang.log in autorun/logs on the card. Send the logs folder with a bug
+  report.
+- SampQOL starts from the boot menu HS Boot loader of Henry Skillz.
+  16 USB Outputs and USB 48 kHz also work when a boot menu starts SampQOL.
+
+CHANGED
+
+- Sample Select loads a sample about 10 times as fast. The
+  "Loading" screen does not show. With thanks to Henry Skillz (DSB).
+- SampQOL uses about 9 MB less RAM. More RAM stays free for big
+  projects.
+- Faster start: after a project load, the MPC does not detect the tempo
+  again of samples that already have a tempo. A project with long samples
+  was busy for about 20 seconds after each load.
+- SAMPLE SELECT and Load Project: a folder on the SD card with many
+  folders in it opens much faster, also the first time after a start.
+  This works with each sort: Name, Date and Type.
+  With thanks to Henry Skillz.
+- Settings > USB 48 kHz is no longer Beta. Users report clean USB audio
+  with it.
+- The stock message "Insufficient space on drive" shows which storage is
+  full: "Internal storage full" or "SD card full", with what to do.
+- Internal storage: the MPC keeps more space free, so stock "Insufficient
+  space on drive" shows less often. The project safety net deletes
+  unused copies during the session and after each save. After a save with
+  little space left, the MPC removes old undo steps. When the internal
+  storage is almost full after a save, it offers to reload the saved
+  project or tells you to move projects to the SD card. It asks at most
+  once for each project, and only in the first minute after the save.
+  When the memory (RAM) is too low for a reload, it tells you to restart
+  the MPC and load the project.
+- Load Kit does not start when less than 400 MB would stay free on the
+  internal storage (stock then refuses to save). The message says that the
+  project is safe and how to free space. After the next save, the MPC
+  offers to reload the project when that gives back enough space.
+- The RECOVERY window shows how much space Delete frees.
+- Messages and the manual say RAM (working memory) or internal storage, not
+  "memory". For example NOT ENOUGH MEMORY is now NOT ENOUGH RAM.
+- SEQ screen: hold SEQ and turn the ENCODER to select a sequence, as on
+  the SAMPLE screen. The select grid shows the sequence that you get when
+  you release SEQ. The ENCODER alone moves the play position, as in stock.
+- Pad View Steps: a page always starts on a bar line, also with triplet
+  grids and in 3/4 or 7/8. Steps past the bar are dark.
+- Pad View Steps: the pad of the cursor step pulses, so you see the
+  cursor on the pads.
+- 16 Levels Scale grid: with a Chord, each cell shows the tones of the
+  chord ("F A C D"), not a chord name. "F6" looked like the note F in
+  octave 6.
+- 16 LEVELS Tune and Scale: with a Poly pad in Note On mode, the held
+  pads play together, and each recorded note is as long as you held its
+  pad. A Mono pad stops the pad before it, as before.
+- SAMPLE Trim page and Chop Mode, zoomed in: Start, End and Loop show
+  their value as a % of the whole sample, as when not zoomed in.
+- Sample Select: SHIFT + a pad makes any pad the load destination, also a
+  pad with a sample (issue #123). The SHIFT + pad functions do not work in
+  Sample Select.
+- Multi Select on the SAMPLE screen: SHIFT + CHOP (Note On) and
+  SHIFT + LOOP (Reverse) now set all selected pads, not only the current
+  pad. One UNDO puts all pads back.
+- SHIFT + B3 on the Knob FX bar of the SAMPLE screen does
+  nothing (stock Flatten Pad). Use Resample one pad (SHIFT + PAD 11).
+- COPY of a pad to another track: each destination pad gets its own copy
+  of the sample, as a copy on the same track. A chop or Normalize on the
+  copy no longer changes the source pad. When all 128 pads of the source
+  track have a sample, the pads share the sample and the display shows,
+  for example, "Track 01 is full".
+- A sample with an uncommon rate below 44.1 kHz (for example 29.76 kHz,
+  as from an old sampler) plays without interpolation, as on the old
+  sampler, also with Settings > Sound: Clean. The common rates 8, 11.025,
+  16, 22.05, 24 and 32 kHz play as in stock.
+- Stems Separation: K1 (Qual) shows two boxes, Fast at the left and High
+  at the right, as SEQ RECORD K2 (Free / Seq).
+- Load Sample and Load Kit questions: New Track is now always B3. Replace
+  (or Load on an empty track) is B2. After New Track, the MPC shows the
+  number of the new track, for example "Track T03".
+  Extract: New Track is now B3 too. Do It! or Replace is now B2.
+- A new track (New Track, Dup. Track, Explode) gets the free colour with the
+  most contrast to the tracks next to it in the track grid: left, right,
+  above and below. Two tracks side by side no longer get two greens. The
+  three darkest colours (Midnight, Indigo, Violet) come only when the other
+  colours are in use. Your existing track colours do not change.
+- Rename: the Track and Pad preset lists have "Guitar".
+- Export page: push the ENCODER on Sequence, Key, Start, End or Tail, turn
+  the ENCODER to change the value, and push again to confirm. Before, each
+  push gave only the next value.
+- Monitor Auto: you also hear the input on the Ch. Mixer while the Input
+  strip is selected, so you hear what you set there.
+- Settings: new groups PAD + TRACK VIEW, MUTE and MIDI, so SEQUENCE,
+  SAMPLE and SYSTEM are shorter. Your saved settings and open groups stay.
+
+REMOVED
+
+- Settings > USB Click Repair. USB 48 kHz removes the cause of the
+  clicks, so the repair is not needed.
+
+FIXED
+
+- UNDO of Dup. Track To Submix works without a crash. Before, the MPC
+  sometimes restarted at that UNDO (about 1 time in 10).
+- Chop Mode: the Tail of a chop (B1 Tail page) stays after you save and
+  load the project. Before, a Tail change alone was lost; it stayed only
+  when you also changed the chop type or a Start / End.
+- A big project stays savable when the RAM is low: the MPC uses less
+  RAM for disk streaming, and a save that does not fit shows NOT ENOUGH RAM
+  and saves nothing. Before, a save of a big project (for example 16 tracks)
+  could freeze the MPC.
+- Export: the WAV files have no short gaps in the sound. Before, an export
+  of samples that the MPC had not read since the start could miss parts
+  of 15-45 ms.
+- The project safety net frees the space of samples loaded as .WAV (upper
+  case). It kept them on the internal storage until the next start.
+- Load Kit: a kit with WAV files that end in ".WAV" keeps its samples
+  after a restart. In 0.5.2, the MPC could show "Sample not found" for
+  them at the next start.
+- Resample one pad while the sequence plays: the pad sounds as before
+  while stock asks to stop playback. In 0.5.1, the pad already sounded
+  different (for example as One Shot) during the question.
+- Looper: while you record, you hear the earlier passes at the same level
+  as the pad plays the loop after the stop. Before, the track volume (Kit
+  Volume) did not apply to them: in a new project they were 3 dB lower.
+- The input monitor on the USB audio plays at the same
+  level as in stock. Before, it was 2.4 dB louder.
+- Sleep: the first touch after Sleep turns the screen on again, also after
+  a long sleep, and also when SampQOL started again while the MPC slept.
+  Before, the pad lights could come back while the screen stayed dark.
+  The file sleep.log in autorun/logs on the card shows each sleep and
+  wake: send it with a bug report.
+- Load Kit: each pad gets the Offset of the kit (a later start in the
+  sample, or a delay). Before, the Offset was lost.
+- Load Kit shows one loading screen for the whole kit. Before, the screen
+  and the SAMPLE, SEQ and FADER lights flickered once for each sample.
+- Load Kit of a .xpm with a layer Start / End: UNDO and REDO work. Before,
+  the MPC could stop (crash) at the UNDO or the REDO of that Load Kit.
+- Save to a folder: the folder page does not show the [ProjectData] folder
+  of a project. Before, you could save a project in it, and Load Project
+  could not find that project.
+- Sample Select stays in your folder after New Folder (Cancel or Do It!)
+  and after Save Sample or Save Drumkit. Before, it went back to the Home
+  Folder (or to the Start Drive), so you did not see your new folder.
+- Sample Select: a switch to the SD card shows New Folder on B3 at once.
+  Before, the Preview box flashed there for a moment.
+- Sample Select, SHIFT held on a folder: the K3 place is
+  black. Before, the end of the folder path showed right of Own Sample.
+- Chop Mode: ERASE + pad removes that slice, as on stock. Before, the
+  ERASE PAD window opened and erased the sample and events of the pad with
+  the same number.
+- Resample Pad: REDO puts back the settings that the new pad keeps from
+  the source pad (for example the KEYS root). Before, REDO
+  lost them.
+- To Seq: when the MPC shows "Sample Record failed" (for example, the
+  internal storage is full), the pad keeps its notes, its sample keeps its
+  tempo, and the next Undo undoes your last change. Before, SampQOL added
+  the note of the failed take in place of the old notes of the pad, set
+  the old sample to the sequence tempo and made an extra undo step.
+- Stems Separation with SampleBoot or HS Boot works after the SD card comes
+  back under another name (for example "MPC Sample1"). Before, it showed
+  "Split files missing", although the files were on the card.
+- Stems Separation: when a split file is missing, the screen shows the file
+  name and the folder of the split files on the card. This folder is
+  different with SampleBoot and HS Boot. Before, the screen showed only
+  "Split files missing" and the folder "autorun/split", also with a boot menu.
+- Step Edit: SEQ + pad selects a sequence of the sequence bank, as on the
+  SAMPLE screen. SEQ + ENCODER into another bank makes that bank the
+  sequence bank. MIDI Learn Next Seq / Prev Seq into another bank does
+  the same. Before, the SEQ screen could show a sequence of one bank and
+  the PAD BANK light another bank.
+- SEQ tapped on the Sample, Pad FX or Flex Beat screen, then a pad at
+  once: that pad now selects its sequence. Before, a quick pad changed
+  the SEQ pad bank instead, so no sequence was queued and the MPC stayed
+  on the same sequence.
+- Hold SEQ (Sample, Pad FX, Flex Beat screen): the pads show the bank
+  that you last used on the SEQ screen. Before, they showed the pad bank
+  of the SAMPLE screen, so you could only select bank A sequences.
+- SHIFT + PAD BANK + pad: fast track picks one after the other
+  always end on the last pad that you push. Before, the MPC sometimes
+  stayed on (or went back to) the previous track.
+- PAD BANK + ENCODER and SEQ + ENCODER stop at the first and the last
+  track or sequence. One turn back selects the next one at once. Before,
+  the turns past the end counted, and you had to turn them all back first.
+  The grid shows the selected track or sequence at once after each turn.
+- COPY to another track: the pads show which pads of the destination
+  track have a sample. Before, they showed the pads of the current track.
+- Source Rear+USB: a Monitor change (B1 on SAMPLE RECORD, or Input Config)
+  turned the USB part off, while the screen still showed Rear+USB. You
+  then heard only the rear input.
+- NOTE REPEAT on the SAMPLE screen: the knobs keep the SampQOL functions of
+  the page. On a keygroup track, the Tune page shows Key, Scale and Octave,
+  and the Play page shows Trigger and Fine. Before, the stock drum knobs
+  showed (for example Semi Tune), and K1 changed the tune of the keygroup.
+  On a drum track, SHIFT + K1 / K2 (Tune page) and SHIFT + K3 Stereo (Play
+  page) also work.
+- KNOB FX on the SAMPLE screen: the note grid of a keygroup track (Tune page)
+  and of 16 LEVELS Scale stays, with the Knob FX knobs under it. Before, the
+  grid went away while Knob FX was on.
+- Hold KNOB FX and turn the ENCODER: at the first or last effect, more turns
+  do nothing, and one turn back selects the next effect. Before, the extra
+  turns counted, and you had to turn them all back first.
+- Show Knob Values Always: knobs with a dB value (for example Volume and
+  the Sample Record Threshold) show their label and value. Before, they
+  showed only the label, and only the value while you turned them.
+- Settings > MIDI Learn > Learn Controls: the screen shows no Back label
+  for B1 while Learn mode is on. Before, it showed Back, but B1 was a
+  control to learn. SHIFT + B1 ends Learn mode.
+- VST2 plugins: a spare copy of a plugin in another folder gives no
+  "PLUGINS NOT FOUND" message when the plugin is also in VST2 Plugins.
+  Before, the message counted the copies, while the plugins worked.
+
+FIXED (STOCK PROBLEMS)
+
+- Song > Export > Sequence: RT Swing (SEQ K3) and Step Edit change the
+  sequence on the screen. Before, they changed the new "From Song"
+  sequence until you selected another sequence, so a WAV export of the
+  sequence on the screen had no swing. The same after Undo of the export.
+- No more click when the sequence loops back to the start. Stock Flex Beat
+  (on the master) muted all sound for a moment at each loop restart, so a
+  note on the first step could click, often every other loop. This is fixed
+  when the loop is a whole number of 4/4 bars.
+- SAMPLE SELECT: a sample from a file that ends in ".WAV" stays in the
+  project after a restart. Before, the MPC showed "Sample not found" for
+  it at the next start.
+- SD Card Access works while a VST2 plugin from the SD card
+  is loaded. Before, the plugin held the card: SampQOL showed "SD card is
+  busy", and stock gave the card to the computer while the MPC still used
+  it.
+- ENCODER: when you turn it fast and then turn it back, the value goes
+  back one step at a time. On the SAMPLE Trim page, a fast turn moves
+  Start and End only in the turn direction. Before, a turn back jumped up
+  to 8 steps, and Start and End could jump back and forth.
+- K1-K3: a slow turn goes only in the direction that you turn. Before,
+  the value sometimes stepped back for a moment.
+- SAMPLE Trim page (K1-K3) and Chop Mode (K1, K2), zoomed in: after a
+  knob turn, the first ENCODER step moves the waveform smoothly to the
+  line in the centre. Before, the waveform jumped there in one step.
+- SAMPLE Trim page (K1-K3) and Chop Mode (K1, K2), zoomed in: each knob
+  step moves the line. Before, 1 step in 4 did not move it, so the line
+  moved in jerks.
+- SAMPLE SELECT and Load Project: the selection stays where you scroll
+  while a big folder loads. Before, it jumped back to the top each time
+  the list got more rows.
+- 16 LEVELS: a pad that you hold while you turn 16 LEVELS off stops when
+  you release it. Before, its sound played on, its MIDI note stayed on,
+  and a recording of it got no note.
+- COPY: after COPY, all pads show their normal colour. Before, a pad that
+  you pushed two times during COPY kept the COPY colour.
+- Name screens with Name Entry set to Encoder: a name that starts with a
+  capital letter keeps it. Stock showed and saved the first letter in lower
+  case, for example "boomBap" for the sample "BoomBap".
+
+KNOWN ISSUES
+
+- The EQ knobs do not record automation.
+- Settings > Sound: Vintage MPC works only with SampQOL. A pitched pad sounds
+  smoother on stock and on another MPC. A Vintage MPC take or resample (29.76 kHz)
+  sounds smoother there at every pitch.
+- Ch. Mixer, Input strip: a turn of K3 (input route) can give a short
+  click on the input monitor, as a route change in stock. The recording
+  has no click.
+
+NOT ON FIRMWARE 1.3.0.12
+
+- These functions work only on firmware 1.4.0.8. On 1.3.0.12 the MPC works
+  as stock there.
+- Vintage Emulator Mix: the Mix knob (K2) works only for the type SP1200
+  Ring, on the effect page of the insert. The types MPC3000, MPC60 and
+  SP1200 play 100 % wet, as in stock, and Knob FX K2 is not Mix.
+- SAMPLE Trim page and Chop Mode: the waveform zooms and moves at once,
+  not smoothly. Zoomed in, Start, End and Loop show the value of the
+  zoomed view, as in stock, not the % of the whole sample. The ENCODER
+  fix (one step back after a turn the other way) works on both.
+- New Folder in Sample Select on Internal: on 1.3.0.12 the internal
+  storage of Sample Select holds only the factory content, which is
+  read-only. New Folder on the SD card works on both.
+- VST2 plugins: stock firmware 1.3.0.12 cannot load VST2 plugins. Effect
+  presets of the stock effects and Kill EQ do work.
 
 Version 0.5.2 (7 December 2026)
 -------------------------------
@@ -91,6 +623,8 @@ FIXED
   off), a pad that the Chord set to Poly goes back to Mono. A pad that you
   set to Poly yourself stays Poly. In 0.5.1, the pad stayed in Poly: notes
   rang on, used more voices and more CPU.
+  If you recorded a chord while the Chord was on, the pad stays Poly, so
+  the recorded chords play in full also with 16 LEVELS off.
 - MIDI out: STOP ends every 16 Levels note that a Glob. track sent. In
   0.5.1, such a note could stay on in the external synth after STOP.
 - MIDI out: two tracks on the same MIDI channel can play the same note.
@@ -118,6 +652,13 @@ KNOWN ISSUES
   SP1200 Ring, on the effect page of the insert, not in Knob FX. The other
   types play 100 % wet, as in stock.
 
+KNOWN ISSUES
+
+- Load Kit: a kit from a large MPC can use a filter type that the MPC
+  Sample does not have (for example Low 6 or Vocal1). The pad plays this
+  filter, but the Filter page shows "Off". K3 (Type) changes it to a
+  normal type.
+
 Version 0.5.1 (4 December 2026)
 -------------------------------
 
@@ -140,9 +681,10 @@ FIXED
 
 FIXED (STOCK PROBLEMS)
 
-- 16 LEVELS Tune and Scale: when a recorded note overlaps the next note of
-  the same pad, the next note plays to its end. Stock stopped it at the end
-  of the first note (Mono pads).
+- 16 LEVELS Tune and Scale on Mono pads: when a recorded note overlaps the
+  next note of the same pad, the next note now plays to its own end. The
+  next note still cuts the first note (Mono). Stock stopped the next note at
+  the end of the first note.
 
 KNOWN ISSUES
 
