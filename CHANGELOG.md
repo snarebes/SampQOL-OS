@@ -17,6 +17,28 @@ Importing SampQOL projects on the MPC One/Live/X is not tested yet.
 SampQOL (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.
 Akai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.
 
+Version 0.6.3 (28 December 2026)
+--------------------------------
+
+All changes since version 0.6.2.
+
+CHANGED
+
+- Layer page: turn K2 to Stack and back to Velocity, and the velocity
+  ranges from before Stack come back (for example the order of a kit).
+  Velocity wrote the default ranges.
+
+FIXED
+
+- Keygroup tracks: Polyphony (K1) and Trigger (K2) on the Play page change
+  all keygroups of the track. They changed only the first keygroup, so
+  notes in the other keygroups kept the old value (GitHub #174).
+- Layer page: SHIFT + B3 (Play) in Cycle or Random shows no velocity
+  ranges. The ranges showed for a moment.
+- Screen text for blind users: the Pad View, the Track View, Settings and
+  the SampQOL questions say their own screen name. The EQ page said
+  "Bypass" also when the EQ was on.
+
 Version 0.6.2 (28 December 2026)
 --------------------------------
 
