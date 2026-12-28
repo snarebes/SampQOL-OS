@@ -17,6 +17,42 @@ Importing SampQOL projects on the MPC One/Live/X is not tested yet.
 SampQOL (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.
 Akai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.
 
+Version 0.6.2 (28 December 2026)
+--------------------------------
+
+All changes since version 0.6.1.
+
+CHANGED
+
+- Fader Overrides: the Pad View and the Track View each have their own
+  line. For example, the FADER nudges in the Pad View and zooms in the
+  Track View. After the update, both lines keep your old setting.
+
+FIXED
+
+- Pad View and Track View: Length shows the note length in ticks (1/16 =
+  240), as the MPC event list. It showed steps of the zoom, so the same
+  note showed another value at each zoom (GitHub #171).
+- Load Kit: keygroup programs that give the LFO to the mod wheel (most
+  Akai expansions) play with no LFO wobble in pitch, filter or pan, as on
+  an MPC with the mod wheel at 0. In 0.6.1 these programs still sounded
+  like a phaser.
+- Pad View and Track View: Nudge with the FADER or SHIFT + K1 sets the
+  offset of the note from the grid, up to half a step, as in stock. A
+  second nudge added to the first one, and the value showed only the last
+  move. The Nudge value now shows the offset from the grid, also in the
+  Track View when you do not turn. While you turn K1, it shows the move in
+  grid steps.
+- Pad View and Track View: with Parameter Takeover Pickup, K1 (Nudge) and
+  K2 (Length) moved the note at the first touch, often many steps. Now they
+  wait until the knob passes the value. Scaled and Instant work as set.
+
+KNOWN ISSUES
+
+- A project saved with 0.6 or 0.6.1 keeps the LFO wobble on a keygroup
+  track that gives the LFO to the mod wheel. Load the kit again, or set LFO To Pitch, LFO To Filter
+  and LFO To Pan to 0.
+
 Version 0.6.1 (28 December 2026)
 --------------------------------
 
