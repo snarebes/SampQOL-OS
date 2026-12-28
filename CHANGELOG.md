@@ -17,6 +17,20 @@ Importing SampQOL projects on the MPC One/Live/X is not tested yet.
 SampQOL (c) 2026 Snare Bes. All rights reserved. See LICENSE.txt.
 Akai Professional, MPC and MPC Sample are trademarks of inMusic Brands, Inc.
 
+Version 0.6.1 (28 December 2026)
+--------------------------------
+
+All changes since version 0.6.
+
+FIXED
+
+- Load Kit: a keygroup program (for example a piano) plays with its
+  natural pitch. Programs that give the LFO pitch to the mod wheel played
+  with a fixed vibrato, which sounded like a phaser.
+- Pad View and Track View: the pads show your own pad colours (set with
+  Rename on the Pad Mixer), as on the SAMPLE screen. Before, all pads
+  were blue there.
+
 Version 0.6 (27 December 2026)
 ------------------------------
 
